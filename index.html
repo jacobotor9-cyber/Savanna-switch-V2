@@ -2,11 +2,88 @@
 <html>
 <head>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Savanna Switch V2</title>
+<title>Savanna Switch</title>
+<style>
+body {
+  background: #101018;
+  color: white;
+  font-family: Arial, sans-serif;
+  padding: 20px;
+}
+h1 { color: #ffb347; }
+section {
+  background: #20202d;
+  padding: 18px;
+  border-radius: 16px;
+  margin: 16px 0;
+}
+input, select, button {
+  width: 100%;
+  padding: 14px;
+  margin-top: 10px;
+  box-sizing: border-box;
+  border-radius: 10px;
+  font-size: 16px;
+}
+button {
+  background: #ffb347;
+  color: black;
+  border: none;
+  font-weight: bold;
+}
+video { width: 100%; margin-top: 12px; }
+</style>
 </head>
-<body style="background:#101018;color:white;text-align:center;font-family:Arial;padding:40px;">
-<h1>🦁 Savanna Switch V2</h1>
-<p>Studio is online!</p>
-<button onclick="alert('Savanna Switch is working!')">Test Studio</button>
+<body>
+
+<h1>🦁 Savanna Switch</h1>
+<p>AI Character Replacement Studio</p>
+
+<section>
+<h2>1. Upload Video</h2>
+<input type="file" accept="video/*" id="upload">
+<video id="preview" controls hidden></video>
+</section>
+
+<section>
+<h2>2. Choose Character</h2>
+<select id="character">
+<option value="Kobi">🐒 Kobi</option>
+<option value="Tank">🐗 Tank</option>
+<option value="Zico">🐺 Zico</option>
+</select>
+</section>
+
+<section>
+<h2>3. Generate Swap</h2>
+<button id="generate">Generate Swap</button>
+<p id="status"></p>
+</section>
+
+<script>
+let videoURL;
+
+document.getElementById("upload").onchange = function() {
+  const file = this.files[0];
+  if (!file) return;
+  if (videoURL) URL.revokeObjectURL(videoURL);
+  videoURL = URL.createObjectURL(file);
+  const preview = document.getElementById("preview");
+  preview.src = videoURL;
+  preview.hidden = false;
+};
+
+document.getElementById("generate").onclick = function() {
+  const status = document.getElementById("status");
+  if (!videoURL) {
+    status.textContent = "Upload a video first.";
+    return;
+  }
+  const name = document.getElementById("character").value;
+  status.textContent = name +
+    " selected. AI processing is not connected yet.";
+};
+</script>
+
 </body>
 </html>
